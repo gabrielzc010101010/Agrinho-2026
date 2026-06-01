@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro Forte, Futuro Sustentável</title>
+    <style>
+        /* --- CONFIGURAÇÕES GERAIS E RESETS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-dark: #1b3a24;
+            --primary: #2e7d32;
+            --primary-light: #a5d6a7;
+            --accent: #8d6e63;
+            --bg-light: #f4f7f5;
+            --text-dark: #2c3e50;
+            --text-light: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* --- HEADER & NAVEGAÇÃO --- */
+        header {
+            background-color: var(--primary-dark);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: var(--text-light);
+            font-size: 1.4rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--primary-light);
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--primary-light);
+        }
+
+        /* --- HERO SECTION (INTRODUÇÃO) --- */
+        .hero {
+            background: linear-gradient(rgba(27, 58, 36, 0.7), rgba(27, 58, 36, 0.8)), 
+                        url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&q=80&w=1600') no-repeat center center/cover;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--text-light);
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+            max-width: 800px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 30px;
+            color: #e0e0e0;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: var(--text-light);
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #1b5e20;
+        }
+
+        /* --- CONTAINER PRINCIPAL --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* --- ESTILIZAÇÃO DOS TEMAS (SEÇÕES) --- */
+        .theme-section {
+            margin-bottom: 80px;
+        }
+
+        .theme-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .theme-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Layout em Grid para os Conteúdos */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+        }
+
+        .content-box img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .content-text h3 {
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .content-text p {
+            margin-bottom: 15px;
+            color: #555;
+            font-size: 1.05rem;
+        }
+
+        /* Cards para o Tema 3 */
+        .card {
+            background-color: var(--text-light);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .card-body h4 {
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+            font-size: 1.25rem;
+        }
+
+        .card-body p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.9rem;
+            border-top: 4px solid var(--primary);
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            nav {
+                margin-top: 10px;
+            }
+            nav a {
+                margin: 0 10px;
+                font-size: 0.9rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            .content-box img {
+                height: 250px;
+            }
+            .order-reverse {
+                order: -1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Agro<span>Sustentável</span></div>
+        <nav>
+            <a href="#producao">Agro Forte</a>
+            <a href="#ambiente">Meio Ambiente</a>
+            <a href="#equilibrio">O Equilíbrio</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Agro Forte, Futuro Sustentável</h1>
+        <p>O equilíbrio perfeito entre a alta produtividade no campo e a preservação dos recursos naturais do nosso planeta.</p>
+        <a href="#producao" class="btn">Conhecer Práticas</a>
+    </section>
+
+    <main class="container">
+
+        <section id="producao" class="theme-section">
+            <h2 class="theme-title">Tema 1: Produção de Alta Performance (Agro Forte)</h2>
+            <div class="grid-2">
+                <div class="content-text">
+                    <h3>Tecnologia e Eficiência no Campo</h3>
+                    <p>A agricultura moderna não depende apenas do espaço físico, mas da inteligência aplicada. Através do uso de maquinário autônomo, drones de monitoramento e análise de dados via satélite, conseguimos otimizar a produção ao máximo.</p>
+                    <p>Produzir mais em menos espaço reduz a necessidade de expansão de novas terras, tornando a própria produtividade uma forte aliada do combate ao desmatamento.</p>
+                </div>
+                <div class="content-box">
+                    <img src="https://images.unsplash.com/photo-1592982537447-744077110b90?auto=format&fit=crop&q=80&w=800" alt="Tecnologia no Campo">
+                </div>
+            </div>
+        </section>
+
+        <section id="ambiente" class="theme-section">
+            <h2 class="theme-title">Tema 2: Preservação e Recursos Naturais</h2>
+            <div class="grid-2">
+                <div class="content-box order-reverse">
+                    <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&q=80&w=800" alt="Preservação de Florestas">
+                </div>
+                <div class="content-text">
+                    <h3>Proteger para Continuar Colhendo</h3>
+                    <p>O solo saudável e a água limpa são os ativos mais valiosos do produtor rural. Práticas como o Código Florestal e a manutenção de Áreas de Preservação Permanente (APPs) garantem o fluxo das bacias hidrográficas e a sobrevivência de polinizadores naturais.</p>
+                    <p>Sem florestas de pé para regular as chuvas, o próprio agronegócio sofre. Proteger o ecossistema é garantir a segurança hídrica e climática das lavouras no futuro.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="equilibrio" class="theme-section">
+            <h2 class="theme-title">Tema 3: O Caminho do Equilíbrio</h2>
+            <p style="text-align: center; max-width: 700px; margin: -20px auto 40px; color: #555;">Conheça os três pilares práticos que unem a força econômica do agro ao respeito incondicional pelo meio ambiente.</p>
+            
+            <div class="grid-3">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1530595467537-0b5996c41f2d?auto=format&fit=crop&q=80&w=500" alt="Rotação de culturas">
+                    <div class="card-body">
+                        <h4>Rotação de Culturas</h4>
+                        <p>Alternar espécies de plantas na mesma área regenera os nutrientes do solo naturalmente, quebra ciclos de pragas e reduz o uso de fertilizantes químicos.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&q=80&w=500" alt="Energia Solar">
+                    <div class="card-body">
+                        <h4>Energias Renováveis</h4>
+                        <p>O uso de painéis solares e usinas de biomassa geradas a partir de rejeitos agrícolas transformam fazendas em matrizes energéticas limpas e autossuficientes.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1563514227147-6d2ff6652c70?auto=format&fit=crop&q=80&w=500" alt="Manejo Biológico">
+                    <div class="card-body">
+                        <h4>Bioinsumos</h4>
+                        <p>A substituição gradual de defensivos químicos por inimigos naturais e microrganismos benéficos protege a plantação sem agredir o lençol freático.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 AgroSustentável. Desenvolvido para espalhar a conscientização do campo inteligente.</p>
+    </footer>
+
+</body>
+</html>
